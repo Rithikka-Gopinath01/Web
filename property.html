@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View comprehensive details, agent profiles, and estimated payments for this premium property.">
+    <title>LuxSpace | Property Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                    <path d="M3 14L12 5L21 14" stroke="var(--accent-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 12V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V12" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 9L15 13L12 17L9 13L12 9Z" fill="var(--accent-gold)"/>
+                </svg>
+                Lux<span>Space</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#listings" class="nav-link">Properties</a></li>
+                <li><a href="index.html#listings?status=buy" class="nav-link">Buy</a></li>
+                <li><a href="index.html#listings?status=rent" class="nav-link">Rent</a></li>
+            </ul>
+
+            <div class="nav-actions" id="nav-auth-actions">
+                <!-- Will be dynamically populated with user badge -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main style="flex: 1;">
+        <div id="details-loading-container" style="text-align:center;padding:120px 20px;">
+            <div style="display:inline-block;width:50px;height:50px;border:3px solid var(--border-dim);border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+            <p style="color:var(--text-muted);margin-top:16px;font-size:18px;">Retrieving property details...</p>
+        </div>
+
+        <div id="details-error-container" style="display:none; text-align:center;padding:100px 20px;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <h2 style="color:#ef4444; margin-bottom:10px;">Property Not Found</h2>
+            <p style="color:var(--text-muted);margin-bottom:24px;">The property you are looking for might have been removed or is unavailable.</p>
+            <a href="index.html" class="btn btn-primary">Return Home</a>
+        </div>
+
+        <div id="details-content-wrapper" style="display:none;">
+            <!-- Hero Image Banner -->
+            <div style="max-width: 1200px; margin: 30px auto 0; padding: 0 24px;">
+                <div class="property-hero-image-wrapper">
+                    <img id="detail-hero-image" src="" alt="Property Hero Image">
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="property-details-container">
+                <!-- Left Column: Details & Description -->
+                <div>
+                    <div class="property-info-header">
+                        <div class="property-info-header-left">
+                            <div class="property-info-price" id="detail-price">$0</div>
+                            <h1 class="property-info-title" id="detail-title">Property Title</h1>
+                            <div class="property-info-location">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                <span id="detail-location">Address</span>
+                            </div>
+                            <div class="property-info-badges" id="detail-badges-container">
+                                <!-- Dynamic badges -->
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="property-action-buttons">
+                            <button class="btn-circle" id="detail-fav-btn" title="Add to Favorites">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </button>
+                            <button class="btn-circle" id="detail-share-btn" title="Share Property">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="18" cy="5" r="3"></circle>
+                                    <circle cx="6" cy="12" r="3"></circle>
+                                    <circle cx="18" cy="19" r="3"></circle>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                </svg>
+                            </button>
+                            <button class="btn-circle" id="detail-print-btn" title="Print Flyer">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Features Grid -->
+                    <div class="property-features-grid">
+                        <div class="feature-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 4v16h20V4H2z"></path>
+                                <path d="M2 10h20"></path>
+                                <path d="M7 20v-10"></path>
+                            </svg>
+                            <div class="feature-value" id="feat-beds">0</div>
+                            <div class="feature-label">Bedrooms</div>
+                        </div>
+
+                        <div class="feature-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <div class="feature-value" id="feat-baths">0</div>
+                            <div class="feature-label">Bathrooms</div>
+                        </div>
+
+                        <div class="feature-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                                <line x1="15" y1="3" x2="15" y2="21"></line>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                            </svg>
+                            <div class="feature-value" id="feat-area">0</div>
+                            <div class="feature-label">Square Feet</div>
+                        </div>
+
+                        <div class="feature-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="3" width="22" height="18" rx="2" ry="2"></rect>
+                                <path d="M10 8h4v8h-4z"></path>
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                            <div class="feature-value" id="feat-garage">2</div>
+                            <div class="feature-label">Garage</div>
+                        </div>
+
+                        <div class="feature-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <div class="feature-value" id="feat-year">2020</div>
+                            <div class="feature-label">Year Built</div>
+                        </div>
+
+                        <div class="feature-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                            <div class="feature-value" id="feat-floors">2</div>
+                            <div class="feature-label">Floors</div>
+                        </div>
+                    </div>
+
+                    <!-- Description Section -->
+                    <div class="details-section-wrapper">
+                        <h3 class="section-subtitle-with-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            Description
+                        </h3>
+                        <p class="description-text" id="detail-description">Property description goes here...</p>
+                    </div>
+
+                    <!-- Property Details Section -->
+                    <div class="details-section-wrapper">
+                        <h3 class="section-subtitle-with-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                            </svg>
+                            Property Details
+                        </h3>
+                        <div class="details-list-grid">
+                            <div class="details-list-item">
+                                <span class="details-item-label">Property ID</span>
+                                <span class="details-item-value" id="detail-prop-id">N/A</span>
+                            </div>
+                            <div class="details-list-item">
+                                <span class="details-item-label">Status</span>
+                                <span class="details-item-value" style="color: var(--accent-gold); font-weight: bold;">For Sale</span>
+                            </div>
+                            <div class="details-list-item">
+                                <span class="details-item-label">Type</span>
+                                <span class="details-item-value" id="detail-prop-type">N/A</span>
+                            </div>
+                            <div class="details-list-item">
+                                <span class="details-item-label">Beds / Baths</span>
+                                <span class="details-item-value" id="detail-prop-beds-baths">0 / 0</span>
+                            </div>
+                            <div class="details-list-item">
+                                <span class="details-item-label">Living Area</span>
+                                <span class="details-item-value" id="detail-prop-area">0 Sq Ft</span>
+                            </div>
+                            <div class="details-list-item">
+                                <span class="details-item-label">Availability</span>
+                                <span class="details-item-value" style="color: var(--accent-green);">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sidebar Widgets -->
+                <div>
+                    <!-- Agent Card -->
+                    <div class="sidebar-widget-card">
+                        <div class="widget-header-blue">
+                            <h3>Interested in this property?</h3>
+                            <p>Send a message to the listing agent</p>
+                        </div>
+                        <div class="widget-body">
+                            <div class="agent-profile">
+                                <div class="agent-avatar" id="agent-avatar-char">J</div>
+                                <div class="agent-info">
+                                    <h4 id="agent-name">John Agent</h4>
+                                    <span class="agent-badge">Agent</span>
+                                </div>
+                            </div>
+                            
+                            <div class="widget-button-row">
+                                <button class="widget-btn-outline" id="agent-call-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    Call
+                                </button>
+                                <button class="widget-btn-outline" id="agent-email-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    Email
+                                </button>
+                            </div>
+
+                            <form id="agent-inquiry-form" onsubmit="event.preventDefault();">
+                                <textarea class="agent-inquiry-textarea" id="agent-msg" rows="3" required placeholder="I am interested in this property and would like to receive more details..."></textarea>
+                                <button type="submit" class="widget-btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                    Send Inquiry
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Estimated Payment Calculator Card -->
+                    <div class="sidebar-widget-card">
+                        <div class="widget-body">
+                            <h3 class="widget-title-row">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="22" x2="9" y2="16"></line>
+                                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                                    <line x1="16" y1="12" x2="8" y2="12"></line>
+                                    <line x1="8" y1="16" x2="16" y2="16"></line>
+                                </svg>
+                                Estimated Payment
+                            </h3>
+
+                            <div class="calc-input-group">
+                                <label for="calc-home-price">Home Price</label>
+                                <div class="calc-input-wrapper">
+                                    <span class="calc-input-prefix">$</span>
+                                    <input type="number" id="calc-home-price" value="2500000">
+                                </div>
+                            </div>
+
+                            <div class="calc-input-group">
+                                <label for="calc-down-payment">Down Payment</label>
+                                <div class="calc-input-wrapper">
+                                    <span class="calc-input-prefix">$</span>
+                                    <input type="number" id="calc-down-payment" value="500000">
+                                </div>
+                            </div>
+
+                            <div class="calc-input-group">
+                                <label for="calc-interest-rate">Interest Rate (%)</label>
+                                <div class="calc-input-wrapper">
+                                    <span class="calc-input-prefix" style="left: auto; right: 12px;">%</span>
+                                    <input type="number" id="calc-interest-rate" step="0.1" value="6.5" style="padding-left: 12px; padding-right: 28px;">
+                                </div>
+                            </div>
+
+                            <div class="calc-input-group">
+                                <label for="calc-loan-term">Loan Term</label>
+                                <div class="calc-input-wrapper">
+                                    <input type="text" id="calc-loan-term" value="30 Years" readonly style="padding-left: 12px; background-color: var(--bg-surface); opacity:0.8; cursor:not-allowed;">
+                                </div>
+                            </div>
+
+                            <div class="calc-table">
+                                <div class="calc-table-row">
+                                    <span style="color:var(--text-muted);">Principal & Interest</span>
+                                    <span id="calc-p-and-i">$0</span>
+                                </div>
+                                <div class="calc-table-row">
+                                    <span style="color:var(--text-muted);">Property Taxes (1.2%)</span>
+                                    <span id="calc-taxes">$0</span>
+                                </div>
+                                <div class="calc-table-row">
+                                    <span style="color:var(--text-muted);">Home Insurance (Est.)</span>
+                                    <span id="calc-insurance">$150</span>
+                                </div>
+                                <div class="calc-table-row total">
+                                    <span>Est. Monthly Payment</span>
+                                    <span id="calc-monthly-total">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                        <path d="M3 14L12 5L21 14" stroke="var(--accent-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 12V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V12" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 9L15 13L12 17L9 13L12 9Z" fill="var(--accent-gold)"/>
+                    </svg>
+                    Lux<span>Space</span>
+                </a>
+                <p>Bringing modern aesthetics and premium architectural craft to real estate investments worldwide.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Marketplace</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#listings">Villas</a></li>
+                    <li><a href="index.html#listings">Apartments</a></li>
+                    <li><a href="index.html#listings">Penthouses</a></li>
+                    <li><a href="index.html#listings">Houses</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#about">About Our Vision</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Agent Portal</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@luxspace.com">info@luxspace.com</a></li>
+                    <li><a href="tel:+13235550189">+1 (323) 555-0189</a></li>
+                    <li><a href="#">Beverly Hills, CA</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxSpace Real Estate Inc. All rights reserved.</p>
+            <p>Designed with luxury in mind.</p>
+        </div>
+    </footer>
+
+    <!-- App Logic Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

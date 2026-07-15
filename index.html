@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover premium luxury properties with LuxSpace. Find houses, apartments, and villas for sale and rent.">
+    <title>LuxSpace | Premium Real Estate Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                    <path d="M3 14L12 5L21 14" stroke="var(--accent-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 12V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V12" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 9L15 13L12 17L9 13L12 9Z" fill="var(--accent-gold)"/>
+                </svg>
+                Lux<span style="color: var(--accent-gold); -webkit-text-fill-color: var(--accent-gold);">Space</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="#listings" class="nav-link">Properties</a></li>
+                <li><a href="#listings?status=buy" class="nav-link">Buy</a></li>
+                <li><a href="#listings?status=rent" class="nav-link">Rent</a></li>
+            </ul>
+
+            <div class="nav-actions" id="nav-auth-actions">
+                <!-- Dynamically populated by JS: either login buttons or User Badge -->
+                <a href="login.html" class="btn btn-secondary">Sign In</a>
+                <a href="signup.html" class="btn btn-primary">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-tag">Elevate Your Living Experience</div>
+        <h1>Find Your Perfect <span>Dream Space</span></h1>
+        <p>Explore our curated collection of high-end real estate listings in prime locations around the globe.</p>
+
+        <!-- Search panel -->
+        <div class="search-container">
+            <form class="search-form" id="search-form" onsubmit="event.preventDefault();">
+                <div class="search-group">
+                    <label for="search-location">Location</label>
+                    <input type="text" id="search-location" placeholder="e.g. California, Miami" autocomplete="off">
+                </div>
+                
+                <div class="search-group">
+                    <label for="search-type">Property Type</label>
+                    <select id="search-type">
+                        <option value="">Any Type</option>
+                        <option value="Villa">Villa</option>
+                        <option value="House">House</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="Penthouse">Penthouse</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label for="search-price">Max Price</label>
+                    <select id="search-price">
+                        <option value="">Any Price</option>
+                        <option value="500000">Under $500,000</option>
+                        <option value="1000000">Under $1,000,000</option>
+                        <option value="2000000">Under $2,000,000</option>
+                        <option value="5000000">Under $5,000,000</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label for="search-beds">Min Bedrooms</label>
+                    <select id="search-beds">
+                        <option value="">Any Beds</option>
+                        <option value="1">1+ Bed</option>
+                        <option value="2">2+ Beds</option>
+                        <option value="3">3+ Beds</option>
+                        <option value="4">4+ Beds</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="search-submit-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    Search
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Listings Grid Section -->
+    <section class="listings-section" id="listings">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Featured Properties</h2>
+                <p>Handpicked boutique properties representing premium architecture and design</p>
+            </div>
+            <button class="btn btn-outline" id="clear-filters-btn" style="display: none;">Reset Filters</button>
+        </div>
+
+        <div class="listings-grid" id="properties-grid">
+            <!-- Property cards generated dynamically by Javascript -->
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="listings-section" id="about" style="padding-top: 0;">
+        <div class="db-card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+            <div class="db-stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <div class="stat-details">
+                    <h4>12,800+</h4>
+                    <p>Happy Homeowners</p>
+                </div>
+            </div>
+            <div class="db-stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                </div>
+                <div class="stat-details">
+                    <h4>99.4%</h4>
+                    <p>Client Satisfaction Rate</p>
+                </div>
+            </div>
+            <div class="db-stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                </div>
+                <div class="stat-details">
+                    <h4>$4.2B+</h4>
+                    <p>In Properties Managed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                        <path d="M3 14L12 5L21 14" stroke="var(--accent-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 12V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V12" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 9L15 13L12 17L9 13L12 9Z" fill="var(--accent-gold)"/>
+                    </svg>
+                    Lux<span style="color: var(--accent-gold); -webkit-text-fill-color: var(--accent-gold);">Space</span>
+                </a>
+                <p>Bringing modern aesthetics and premium architectural craft to real estate investments worldwide.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Marketplace</h4>
+                <ul class="footer-links">
+                    <li><a href="#listings">Villas</a></li>
+                    <li><a href="#listings">Apartments</a></li>
+                    <li><a href="#listings">Penthouses</a></li>
+                    <li><a href="#listings">Land & Plots</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About Our Vision</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Agent Portal</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@luxspace.com">info@luxspace.com</a></li>
+                    <li><a href="tel:+13235550189">+1 (323) 555-0189</a></li>
+                    <li><a href="#">Beverly Hills, CA</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxSpace Real Estate Inc. All rights reserved.</p>
+            <p>Designed with luxury in mind.</p>
+        </div>
+    </footer>
+
+    <!-- App Logic Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
